@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastering Ratios & Proportions</title>
+    <meta name="description"
+        content="Master ratios and proportions with interactive visual tools, animated bar models, and step-by-step guidance.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>&#x2696;&#xFE0F; Mastering Ratios &amp; Proportions</h1>
+        <div class="subtitle">See the relationships between numbers come alive!</div>
+
+        <!-- Intro Section -->
+        <div class="intro">
+            <p><strong>Ratios</strong> compare two or more quantities &mdash; they show how much of one thing there is
+                compared to another. They&rsquo;re used in recipes, maps, speed, scale models, and everywhere in
+                real life!</p>
+            <p class="tip">&#x1F4A1; <strong>Key Insight:</strong> A ratio like <strong>3 : 5</strong> means &ldquo;for
+                every 3 of one thing, there are 5 of another.&rdquo; You can also write it as
+                <strong><sup>3</sup>&frasl;<sub>5</sub></strong> or <strong>3 to 5</strong>.</p>
+        </div>
+
+        <!-- Mode Selection -->
+        <div class="mode-selector">
+            <button class="mode-btn active" id="mode-simplify" data-mode="simplify">
+                <span class="mode-icon">&#x2702;&#xFE0F;</span>
+                <span class="mode-text">Simplify Ratios</span>
+            </button>
+            <button class="mode-btn" id="mode-equivalent" data-mode="equivalent">
+                <span class="mode-icon">&#x1F504;</span>
+                <span class="mode-text">Equivalent Ratios</span>
+            </button>
+            <button class="mode-btn" id="mode-proportion" data-mode="proportion">
+                <span class="mode-icon">&#x2696;&#xFE0F;</span>
+                <span class="mode-text">Solve Proportions</span>
+            </button>
+            <button class="mode-btn" id="mode-word" data-mode="word">
+                <span class="mode-icon">&#x1F4DD;</span>
+                <span class="mode-text">Word Problems</span>
+            </button>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <div class="control-left">
+                <label>Problems:</label>
+                <select id="count">
+                    <option value="1">1</option>
+                    <option value="3" selected>3</option>
+                    <option value="5">5</option>
+                    <option value="10">10</option>
+                </select>
+                <label>Difficulty:</label>
+                <select id="difficulty">
+                    <option value="easy">Easy (Small Numbers)</option>
+                    <option value="medium" selected>Medium (Mixed)</option>
+                    <option value="hard">Hard (Larger Numbers)</option>
+                </select>
+            </div>
+            <div class="control-right">
+                <button class="btn btn-new" id="btnNew">&#x1F504; New Problems</button>
+            </div>
+        </div>
+
+        <!-- Quick Reference Cards -->
+        <div class="reference-cards">
+            <div class="ref-card">
+                <div class="ref-title">What is a Ratio?</div>
+                <div class="ref-formula">A comparison of two quantities: a : b</div>
+                <div class="ref-example">3 red : 5 blue = "3 to 5"</div>
+            </div>
+            <div class="ref-card">
+                <div class="ref-title">Simplifying</div>
+                <div class="ref-formula">Divide both parts by their GCF</div>
+                <div class="ref-example">12 : 8 &rarr; &divide; 4 &rarr; 3 : 2</div>
+            </div>
+            <div class="ref-card">
+                <div class="ref-title">Equivalent Ratios</div>
+                <div class="ref-formula">Multiply or divide both parts equally</div>
+                <div class="ref-example">2 : 3 = 4 : 6 = 6 : 9</div>
+            </div>
+            <div class="ref-card">
+                <div class="ref-title">Proportions</div>
+                <div class="ref-formula">Cross-multiply: a/b = c/d &rarr; ad = bc</div>
+                <div class="ref-example">3/4 = x/12 &rarr; x = 9</div>
+            </div>
+        </div>
+
+        <!-- Quiz Area -->
+        <div id="quiz"></div>
+
+        <!-- Global Feedback -->
+        <div class="feedback" id="globalFeedback"></div>
+
+        <!-- Tips & Learning Section -->
+        <div class="tips-container">
+            <details>
+                <summary>&#x1F4DA; Ratio Tips &amp; Methods</summary>
+                <div class="tips-content">
+                    <div class="step">
+                        <div><span class="step-number">1</span> <strong>UNDERSTAND</strong> what a ratio is</div>
+                        <div class="example">
+                            <div class="example-title">Ratios Compare Quantities</div>
+                            <p>A ratio tells you the relationship between two amounts. If a class has
+                                <strong>12 boys</strong> and <strong>8 girls</strong>, the ratio of boys to girls is
+                                <strong>12 : 8</strong>.</p>
+                            <div class="ratio-visual-demo" id="demo-ratio-bars"></div>
+                            <p class="grid-caption">Blue = boys, Pink = girls. Each block = 1 student.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div><span class="step-number">2</span> <strong>SIMPLIFY</strong> a ratio</div>
+                        <div class="example">
+                            <div class="example-title">Example: Simplify 12 : 8</div>
+                            <div class="conversion-flow">
+                                <div class="flow-step">
+                                    <span class="flow-text">12 : 8</span>
+                                </div>
+                                <div class="flow-arrow">&rarr;</div>
+                                <div class="flow-step">
+                                    <span class="flow-text">GCF = 4</span>
+                                </div>
+                                <div class="flow-arrow">&rarr;</div>
+                                <div class="flow-step">
+                                    <span class="flow-text">12&divide;4 : 8&divide;4</span>
+                                </div>
+                                <div class="flow-arrow">&rarr;</div>
+                                <div class="flow-step highlight">
+                                    <span class="flow-result">3 : 2</span>
+                                </div>
+                            </div>
+                            <p><strong>Memory trick:</strong> Find the biggest number that divides into
+                                <em>both</em> parts &mdash; that&rsquo;s the GCF!</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div><span class="step-number">3</span> <strong>EQUIVALENT</strong> ratios</div>
+                        <div class="example">
+                            <div class="example-title">Making Equal Ratios</div>
+                            <div class="conversion-flow">
+                                <div class="flow-step">
+                                    <span class="flow-text">2 : 5</span>
+                                </div>
+                                <div class="flow-arrow">&rarr;</div>
+                                <div class="flow-step">
+                                    <span class="flow-text">&times;3 each</span>
+                                </div>
+                                <div class="flow-arrow">&rarr;</div>
+                                <div class="flow-step highlight">
+                                    <span class="flow-result">6 : 15</span>
+                                </div>
+                            </div>
+                            <p><strong>Rule:</strong> Whatever you do to one side, do to the other!</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div><span class="step-number">4</span> <strong>PROPORTIONS</strong> &mdash; cross multiply
+                        </div>
+                        <div class="example">
+                            <div class="example-title">Cross-Multiplication Method</div>
+                            <div class="formula-display">
+                                <sup>a</sup>&frasl;<sub>b</sub> = <sup>c</sup>&frasl;<sub>d</sub> &rarr; a &times; d = b
+                                &times; c
+                            </div>
+                            <div class="conversion-flow">
+                                <div class="flow-step">
+                                    <span class="flow-text"><sup>3</sup>&frasl;<sub>4</sub> = <sup>x</sup>&frasl;<sub>12</sub></span>
+                                </div>
+                                <div class="flow-arrow">&rarr;</div>
+                                <div class="flow-step">
+                                    <span class="flow-text">3 &times; 12 = 4 &times; x</span>
+                                </div>
+                                <div class="flow-arrow">&rarr;</div>
+                                <div class="flow-step">
+                                    <span class="flow-text">36 = 4x</span>
+                                </div>
+                                <div class="flow-arrow">&rarr;</div>
+                                <div class="flow-step highlight">
+                                    <span class="flow-result">x = 9</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <details>
+                <summary>&#x1F9ED; Common Ratios Quick-Reference</summary>
+                <div class="tips-content">
+                    <div class="common-table">
+                        <div class="common-row header">
+                            <span>Ratio</span>
+                            <span>Fraction</span>
+                            <span>Decimal</span>
+                            <span>Percent</span>
+                        </div>
+                        <div class="common-row">
+                            <span>1 : 2</span>
+                            <span>&frac12;</span>
+                            <span>0.5</span>
+                            <span>50%</span>
+                        </div>
+                        <div class="common-row">
+                            <span>1 : 3</span>
+                            <span>&frac13;</span>
+                            <span>0.33</span>
+                            <span>33.3%</span>
+                        </div>
+                        <div class="common-row">
+                            <span>1 : 4</span>
+                            <span>&frac14;</span>
+                            <span>0.25</span>
+                            <span>25%</span>
+                        </div>
+                        <div class="common-row">
+                            <span>2 : 3</span>
+                            <span>&frac23;</span>
+                            <span>0.67</span>
+                            <span>66.7%</span>
+                        </div>
+                        <div class="common-row">
+                            <span>3 : 4</span>
+                            <span>&frac34;</span>
+                            <span>0.75</span>
+                            <span>75%</span>
+                        </div>
+                    </div>
+                    <p class="memory-tip">&#x1F4A1; <strong>Pro Tip:</strong> Any ratio a : b can be written as the
+                        fraction a/b. They&rsquo;re the same concept!</p>
+                </div>
+            </details>
+
+            <details>
+                <summary>&#x1F9E0; Real-World Applications</summary>
+                <div class="tips-content">
+                    <div class="real-world-example">
+                        <div class="rw-title">&#x1F373; Cooking &amp; Recipes</div>
+                        <p>A recipe needs flour and sugar in a 3 : 1 ratio. If you use 6 cups of flour, you need 2 cups
+                            of sugar!</p>
+                    </div>
+                    <div class="real-world-example">
+                        <div class="rw-title">&#x1F5FA;&#xFE0F; Maps &amp; Scale</div>
+                        <p>A map with a 1 : 100,000 scale means 1 cm on the map = 100,000 cm (1 km) in real life.</p>
+                    </div>
+                    <div class="real-world-example">
+                        <div class="rw-title">&#x1F3A8; Mixing Paint</div>
+                        <p>To get the perfect shade of green, you mix blue and yellow in a 2 : 3 ratio. Ratios keep your
+                            colors consistent!</p>
+                    </div>
+                    <div class="real-world-example">
+                        <div class="rw-title">&#x1F3C0; Sports Statistics</div>
+                        <p>A basketball player makes 7 out of 10 free throws. That&rsquo;s a 7 : 10 success ratio
+                            &mdash; or 70%!</p>
+                    </div>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <!-- Floating Check All Button -->
+    <button class="floating-check-btn" id="btnCheck">&#x2713; Check All</button>
+
+    <!-- Fireworks Overlay (lightweight canvas-based) -->
+    <div class="fireworks-overlay" id="fireworksOverlay">
+        <canvas id="fireworksCanvas"></canvas>
+        <div class="fireworks-message" id="fireworksMessage">&#x1F31F; PERFECT SCORE! &#x1F31F;</div>
+        <button class="fireworks-close-btn" id="fireworksClose">&#x2715; Close &amp; Continue</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
